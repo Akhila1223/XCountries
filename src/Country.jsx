@@ -12,9 +12,7 @@ export default function Country() {
       try {
         setLoading(true);
         setError(null);
-        const res = await fetch(
-          "https://xcountries-backend.labs.crio.do/all",
-        );
+        const res = await fetch("https://xcountries-backend.labs.crio.do/all");
         if (!res.ok) {
           throw new Error(`HTTP error! status: ${res.status}`);
         }
@@ -22,6 +20,7 @@ export default function Country() {
         setCountries(data);
         return data;
       } catch (err) {
+        console.error("Error fetching data:", err);
         setError(err);
       } finally {
         setLoading(false);
@@ -42,25 +41,20 @@ export default function Country() {
             <button onClick={() => setRetry(!retry)}>retry</button>
           </p>
         ) : (
-          countries
-            .map((c) => {
-              return (
-                <CountryCard
-                  key={c.alpha2Code}
-                  name={c.name}
-                  img={c.flag}
-                />
-              );
-            })
+          countries.map((c) => {
+            return (
+              <CountryCard key={c.alpha2Code} name={c.name} img={c.flag} />
+            );
+          })
         )}
       </div>
     </div>
   );
 }
 
-function CountryCard({ key, name, img }) {
+function CountryCard({ name, img }) {
   return (
-    <div className="country-card" key={key}>
+    <div className="country-card">
       <img src={img} alt={name} className="country-flag" />
       <h4>{name}</h4>
     </div>
